@@ -43,8 +43,8 @@ const shots = [
   <p class="pill mono"><span class="dot" aria-hidden="true"></span>Free and open source · MIT or Apache-2.0 · no GPU needed, but it helps</p>
   <h1>Research software you can read, run and trust.</h1>
   <p class="lede">
-    GPU signal processing and spike sorting, image analysis for histology, data conversion and
-    paper management. Open a recording or a slide right here in your browser: nothing to install,
+    GPU signal processing and spike sorting, image analysis for histology, statistics and
+    data conversion. Open a recording or a slide right here in your browser: nothing to install,
     nothing uploaded.
   </p>
   <div class="actions">
@@ -55,7 +55,7 @@ const shots = [
   {
     stats.length > 0 && (
       <ul class="stats" aria-label="The tools today">
-        {stats.map((s) => (
+        {stats.filter((s) => s.version).map((s) => (
           <li>
             <span class="stat-name">{s.name}</span>
             {s.version && (

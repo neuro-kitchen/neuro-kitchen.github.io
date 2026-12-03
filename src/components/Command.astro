@@ -1,0 +1,54 @@
+---
+// A command to copy: coloured, wrapping on a narrow screen, with a copy button. The button shows
+// only where the browser can copy; without it one click still selects the command.
+import { copyText, shellParts } from '../data/shell';
+
+interface Props { code: string }
+const { code } = Astro.props;
+---
+
+<div class="command">
+  <pre class="mono"><code>{shellParts(code).map((p) => <span class={p.kind}>{p.text}</span>)}</code></pre>
+  <button type="button" data-copy={copyText(code)} aria-label="Copy command" title="Copy" hidden>
+    <svg class="copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+    <svg class="done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+  </button>
+</div>
+
+<script>
+  if (navigator.clipboard) {
+    for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+      b.hidden = false;
+      let timer = 0;
+      b.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        } catch {
+          return;
+        }
+        b.classList.add('copied');
+        b.setAttribute('aria-label', 'Copied');
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          b.classList.remove('copied');
+          b.setAttribute('aria-label', 'Copy command');
+        }, 1500);
+      });
+    }
+  }
+</script>
+
+<style>
+  .command { margin-top: 10px; display: flex; align-items: flex-start; gap: 4px; min-width: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); }
+  pre { flex: 1; min-width: 0; margin: 0; padding: 12px 0 12px 14px; user-select: all; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .program { color: var(--accent); font-weight: 500; }
+  .string { color: var(--code-string); }
+  .flag { color: var(--code-flag); }
+  .comment { color: var(--text-3); }
+  button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; color: var(--text-2); cursor: pointer; }
+  button[hidden] { display: none; }
+  button:hover { color: var(--text); }
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .done, .copied .copy { display: none; }
+  .copied .done { display: block; color: var(--accent); }
+</style>

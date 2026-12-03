@@ -13,6 +13,8 @@
   --text-3: #5d6778;
   --accent: #3f6212;        /* accent text and links */
   --accent-hover: #2c4709;
+  --code-string: #9a3412;
+  --code-flag: #1d4ed8;
   --lime: #c6f26b;          /* accent fills: buttons, dots */
   --lime-hover: #b4e350;
   --on-lime: #0a0e17;
@@ -35,6 +37,8 @@
     --text-3: #8691a3;
     --accent: #c6f26b;
     --accent-hover: #e2faa8;
+  --code-string: #fdba74;
+  --code-flag: #93c5fd;
     --lime: #c6f26b;
     --lime-hover: #e2faa8;
     --on-lime: #0a0e17;
@@ -57,6 +61,8 @@
   --text-3: #8691a3;
   --accent: #c6f26b;
   --accent-hover: #e2faa8;
+  --code-string: #fdba74;
+  --code-flag: #93c5fd;
   --lime: #c6f26b;
   --lime-hover: #e2faa8;
   --on-lime: #0a0e17;

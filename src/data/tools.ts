@@ -12,6 +12,8 @@ export interface Tool {
   /** How to get it, shown as a command (`pip install dspk`). */
   install?: string;
   repo?: string;
+  /** Public, but with nothing released yet: the card shows "Coming soon". */
+  soon?: boolean;
   /** The documentation site. */
   docs?: string;
   /** The app in the browser, nothing to install (the docs' viewer). */
@@ -50,27 +52,31 @@ export const tools: Tool[] = [
     viewer: 'https://neuro-kitchen.github.io/lucem/viewer/',
   },
   {
-    name: 'kitchen',
-    category: 'shared foundation',
-    description:
-      'What the apps share: one look, one frame and one list of actions, so every tool works the same way, for people and for agents.',
-    highlights: [
-      'kitchen-ui on crates.io: design tokens, widgets, code and diff views, the chat and the activity timeline',
-      'The frame: menus, search, Settings and a status bar with the running jobs',
-      'An agent workspace, and the apps’ actions served to agents over MCP',
-    ],
-    install: 'cargo add kitchen-ui',
-    repo: 'https://github.com/neuro-kitchen/kitchen',
+    name: 'garnish',
+    category: 'statistics and figures',
+    description: 'Statistics checked against SciPy and statsmodels, and figures you can reopen and change.',
+    soon: true,
+    repo: 'https://github.com/neuro-kitchen/garnish',
   },
   {
     name: 'neuro-convert',
     category: 'data formats',
-    description: 'Convert neuroscience data between formats.',
+    description: 'Converts recordings (TDT, SpikeGLX, Intan, Open Ephys, Blackrock, Neuralynx) to NWB, and checks the copy against the source.',
+    soon: true,
     repo: 'https://github.com/neuro-kitchen/neuro-convert',
   },
   {
-    name: 'quire',
-    category: 'paper management',
-    description: 'A local-first reference manager for collecting, reading and citing papers, on desktop and mobile.',
+    name: 'kitchen-orchestrate',
+    category: 'projects and runs',
+    description: 'Keeps a lab’s projects and data in order, and runs chains of the tools over them.',
+    soon: true,
+    repo: 'https://github.com/neuro-kitchen/kitchen-orchestrate',
+  },
+  {
+    name: 'neuro-io',
+    category: 'data formats',
+    description: 'Reads and writes electrophysiology recordings, including NWB and Zarr.',
+    install: 'cargo add neuro-io',
+    repo: 'https://github.com/neuro-kitchen/neuro-io',
   },
 ];

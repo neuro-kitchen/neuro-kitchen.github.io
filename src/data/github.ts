@@ -1,5 +1,5 @@
 // What the site reads from GitHub, once, while it is built. Nothing runs in the visitor's browser,
-// so the site's strict Content-Security-Policy stays as it is. The deploy workflow rebuilds daily.
+// so the site's strict Content-Security-Policy stays as it is. The deploy workflow rebuilds hourly.
 import { tools } from './tools';
 
 const API = 'https://api.github.com';

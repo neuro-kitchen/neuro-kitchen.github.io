@@ -67,7 +67,7 @@ const paths = [
 <style>
   .workflow { padding-bottom: 96px; display: flex; flex-direction: column; gap: 20px; }
   .eyebrow { margin: 0; color: var(--accent); }
-  .paths { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .paths { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
   .path { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
   .path header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   h3 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
@@ -84,7 +84,7 @@ const paths = [
   }
   .try:hover { background: var(--lime-hover); color: var(--on-lime); }
   ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
-  li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+  li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
   .num { color: var(--accent); padding-top: 3px; }
   h4 { margin: 0 0 2px; font-size: 16px; }
   li p { margin: 0; color: var(--text-2); line-height: 1.5; font-size: 15px; }

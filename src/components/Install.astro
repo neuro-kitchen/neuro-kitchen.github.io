@@ -1,4 +1,5 @@
 ---
+import Command from './Command.astro';
 // Install it: one tab per way in, each a few numbered steps with the command to copy. Radio
 // tabs styled with :has() (no script); a command is selected whole with one click (user-select).
 const ways = [
@@ -57,7 +58,7 @@ const ways = [
             <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <p>{s.text}</p>
-              {s.code && <pre class="code mono"><code>{s.code}</code></pre>}
+              {s.code && <Command code={s.code} />}
               {s.links && (
                 <p class="links">
                   {s.links.map(([label, href]) => (
@@ -104,7 +105,7 @@ const ways = [
   }
   .steps li {
     display: grid;
-    grid-template-columns: 40px 1fr;
+    grid-template-columns: 40px minmax(0, 1fr);
     gap: 16px;
     padding: 18px 20px;
     border: 1px solid var(--line);
@@ -113,16 +114,6 @@ const ways = [
   }
   .num { color: var(--accent); padding-top: 2px; }
   .steps p { margin: 0; line-height: 1.55; }
-  .code {
-    margin: 10px 0 0;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    color: var(--text);
-    overflow-x: auto;
-    user-select: all;
-    white-space: pre;
-  }
   .links { margin-top: 10px !important; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .links a { font-weight: 500; text-decoration: none; }
 
@@ -130,6 +121,6 @@ const ways = [
   @media (max-width: 640px) {
     .install { padding-bottom: 64px; }
     .tabs { border-radius: 16px; }
-    .steps li { grid-template-columns: 28px 1fr; padding: 16px; }
+    .steps li { grid-template-columns: 28px minmax(0, 1fr); padding: 16px; }
   }
 </style>
