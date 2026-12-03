@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { tool } = Astro.props;
-const released = Boolean(tool.repo);
+const released = Boolean(tool.repo) && !tool.soon;
 ---
 
 <article class:list={['card', { upcoming: !released }]}>
@@ -36,7 +36,14 @@ const released = Boolean(tool.repo);
         </a>
       </div>
     ) : (
-      <p class="badge mono">Coming soon</p>
+      <div class="links">
+        <p class="badge mono">Coming soon</p>
+        {tool.repo && (
+          <a href={tool.repo} class="card-link">
+            View on GitHub <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
     )
   }
 </article>
