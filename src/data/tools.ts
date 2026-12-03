@@ -61,7 +61,8 @@ export const tools: Tool[] = [
   {
     name: 'neuro-convert',
     category: 'data formats',
-    description: 'Converts recordings (TDT, SpikeGLX, Intan, Open Ephys, Blackrock, Neuralynx) to NWB, and checks the copy against the source. In development: no release yet.',
+    description: 'Converts recordings (TDT, SpikeGLX, Intan, Open Ephys, Blackrock, Neuralynx) to NWB, and checks the copy against the source.',
+    soon: true,
     repo: 'https://github.com/neuro-kitchen/neuro-convert',
   },
   {
@@ -70,20 +71,6 @@ export const tools: Tool[] = [
     description: 'Keeps a lab’s projects and data in order, and runs chains of the tools over them.',
     soon: true,
     repo: 'https://github.com/neuro-kitchen/kitchen-orchestrate',
-  },
-  {
-    name: 'kitchen-compute',
-    category: 'shared foundation',
-    description: 'Chooses the GPU or the CPU while a program runs, and manages its memory.',
-    install: 'cargo add kitchen-compute',
-    repo: 'https://github.com/neuro-kitchen/kitchen-compute',
-  },
-  {
-    name: 'kitchen-math',
-    category: 'shared foundation',
-    description: 'Shared math on the GPU: statistics, linear algebra, clustering and FFT.',
-    install: 'cargo add kitchen-math',
-    repo: 'https://github.com/neuro-kitchen/kitchen-math',
   },
   {
     name: 'neuro-io',
