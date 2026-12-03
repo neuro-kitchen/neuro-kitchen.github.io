@@ -55,7 +55,7 @@ const shots = [
   {
     stats.length > 0 && (
       <ul class="stats" aria-label="The tools today">
-        {stats.map((s) => (
+        {stats.filter((s) => s.version).map((s) => (
           <li>
             <span class="stat-name">{s.name}</span>
             {s.version && (

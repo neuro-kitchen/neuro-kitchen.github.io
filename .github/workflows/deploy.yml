@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Changelog and known issues are read from GitHub at build time: refresh them daily
+  # Versions, changelog and known issues are read from GitHub at build time: refresh them hourly
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 * * * *'
 
 # Least privilege: read the code, write only to Pages.
 permissions:
