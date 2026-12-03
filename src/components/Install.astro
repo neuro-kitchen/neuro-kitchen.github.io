@@ -1,4 +1,5 @@
 ---
+import Command from './Command.astro';
 // Install it: one tab per way in, each a few numbered steps with the command to copy. Radio
 // tabs styled with :has() (no script); a command is selected whole with one click (user-select).
 const ways = [
@@ -57,7 +58,7 @@ const ways = [
             <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <p>{s.text}</p>
-              {s.code && <pre class="code mono"><code>{s.code}</code></pre>}
+              {s.code && <Command code={s.code} />}
               {s.links && (
                 <p class="links">
                   {s.links.map(([label, href]) => (
@@ -113,17 +114,6 @@ const ways = [
   }
   .num { color: var(--accent); padding-top: 2px; }
   .steps p { margin: 0; line-height: 1.55; }
-  .code {
-    margin: 10px 0 0;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: var(--surface-2);
-    color: var(--text);
-    user-select: all;
-    /* Long commands wrap on a narrow screen instead of widening the page */
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
   .links { margin-top: 10px !important; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .links a { font-weight: 500; text-decoration: none; }
 
