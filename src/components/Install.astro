@@ -104,7 +104,7 @@ const ways = [
   }
   .steps li {
     display: grid;
-    grid-template-columns: 40px 1fr;
+    grid-template-columns: 40px minmax(0, 1fr);
     gap: 16px;
     padding: 18px 20px;
     border: 1px solid var(--line);
@@ -119,9 +119,10 @@ const ways = [
     border-radius: 10px;
     background: var(--surface-2);
     color: var(--text);
-    overflow-x: auto;
     user-select: all;
-    white-space: pre;
+    /* Long commands wrap on a narrow screen instead of widening the page */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   .links { margin-top: 10px !important; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .links a { font-weight: 500; text-decoration: none; }
@@ -130,6 +131,6 @@ const ways = [
   @media (max-width: 640px) {
     .install { padding-bottom: 64px; }
     .tabs { border-radius: 16px; }
-    .steps li { grid-template-columns: 28px 1fr; padding: 16px; }
+    .steps li { grid-template-columns: 28px minmax(0, 1fr); padding: 16px; }
   }
 </style>
